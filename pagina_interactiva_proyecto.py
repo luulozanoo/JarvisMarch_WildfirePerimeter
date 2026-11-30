@@ -57,21 +57,10 @@ def y_min(p):
 
 
 def Jarvis(S):
-    # Eliminar duplicados exactos conservando orden
-    puntos_unicos = []
-    for pt in S:
-        if not any(abs(pt[0] - u[0]) < 1e-9 and abs(pt[1] - u[1]) < 1e-9 for u in puntos_unicos):
-            puntos_unicos.append(pt)
-
-    if len(puntos_unicos) < 3:
-        return puntos_unicos
-
-    minimo = y_min(puntos_unicos)
+    minimo = y_min(S)
     envolvente = [minimo]
     i = 1
-    max_iter = len(puntos_unicos) + 5
-
-    while i < max_iter:
+    while True:
         if i == 1:
             d = (1, 0)
         else:
@@ -79,12 +68,11 @@ def Jarvis(S):
                 envolvente[i - 1][0] - envolvente[i - 2][0],
                 envolvente[i - 1][1] - envolvente[i - 2][1],
             )
-        siguiente = minimo_angular(puntos_unicos, envolvente[i - 1], d)
-        if siguiente is None or siguiente == minimo:
+        siguiente = minimo_angular(S, envolvente[i - 1], d)
+        if siguiente == minimo:
             break
         envolvente.append(siguiente)
         i += 1
-
     return envolvente
 
 

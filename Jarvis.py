@@ -1,6 +1,9 @@
 #!/usr/bin/env python
 # coding: utf-8
 
+import math
+from math import sqrt, acos
+
 
 
 
@@ -42,7 +45,7 @@ def Jarvis(S):
             d = (1, 0)
         else:
             d = (envolvente[i-1][0]-envolvente[i-2][0], envolvente[i-1][1]-envolvente[i-2][1])
-        minimo_angular = minimoAngular(S, E[i-1], d)
+        minimo_angular = minimoAngular(S, envolvente[i-1], d)
         if minimo_angular == minimo:
             break
         envolvente.append(minimo_angular)
